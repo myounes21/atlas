@@ -6,5 +6,44 @@ dist/
 wheels/
 *.egg-info
 
-# Virtual environments
+# Virtual environments (uv, venv, etc.)
 .venv
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment & Config
+.env
+.env.local
+.python-version
+
+# Test & Coverage
+.coverage
+.pytest_cache/
+htmlcov/
+*.cover
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Database & Storage
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# Docker
+docker-compose.override.yml
+
+# Project-specific
+eval/results/
+
