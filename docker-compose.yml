@@ -1,0 +1,20 @@
+# Services: vector store (Qdrant), keyword index runs embedded (Tantivy),
+# symbol graph runs embedded (kuzu) -- so only Qdrant needs its own container.
+services:
+  qdrant:
+    image: qdrant/qdrant
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  code-rag:
+    build: .
+    depends_on:
+      - qdrant
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+
+volumes:
+  qdrant_data:
